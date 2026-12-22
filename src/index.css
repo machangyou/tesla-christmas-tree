@@ -1,0 +1,379 @@
+:root {
+  color-scheme: dark;
+  --bg: #05060c;
+  --glass: rgba(10, 14, 24, 0.62);
+  --glass-strong: rgba(12, 16, 28, 0.78);
+  --line: rgba(255, 255, 255, 0.12);
+  --text: #f4f1ea;
+  --muted: rgba(244, 241, 234, 0.68);
+  --pill: rgba(255, 255, 255, 0.06);
+  --pill-on: rgba(255, 255, 255, 0.16);
+  --gold: #e8d7b0;
+  font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #05060c;
+}
+
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.ui {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.ui > * {
+  pointer-events: auto;
+}
+
+.topbar {
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand,
+.top-actions,
+.icon-btn,
+.pill,
+.panel,
+.morph-bar,
+.album-bar,
+.hint,
+.restore,
+.modal,
+.toast {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  color: var(--gold);
+  letter-spacing: 0.04em;
+  font-size: 14px;
+}
+
+.top-actions {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+}
+
+.icon-btn,
+.pill,
+.ghost {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.icon-btn {
+  min-width: 42px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  color: var(--muted);
+}
+
+.icon-btn.on,
+.icon-btn:hover,
+.pill.on {
+  background: var(--pill-on);
+  color: var(--text);
+}
+
+.side {
+  position: absolute;
+  top: 78px;
+  left: 22px;
+  width: min(360px, calc(100vw - 44px));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kicker {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+}
+
+.title {
+  margin: 0;
+  font-family: "Palatino Linotype", "Songti SC", "Noto Serif SC", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(36px, 4.4vw, 58px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.panel {
+  padding: 12px;
+  border-radius: 18px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+}
+
+.row-label {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--pill);
+  border-color: var(--line);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.bottom-left,
+.bottom-right,
+.hint,
+.restore {
+  position: absolute;
+}
+
+.bottom-left {
+  left: 22px;
+  bottom: 22px;
+}
+
+.album-bar,
+.morph-bar {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 999px;
+  background: var(--glass-strong);
+  border: 1px solid var(--line);
+}
+
+.bottom-right {
+  right: 22px;
+  bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.hint {
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.restore {
+  right: 18px;
+  top: 18px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 5, 10, 0.55);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.modal {
+  width: min(520px, 100%);
+  max-height: min(78vh, 680px);
+  overflow: auto;
+  padding: 22px;
+  border-radius: 22px;
+  background: var(--glass-strong);
+  border: 1px solid var(--line);
+}
+
+.modal h2 {
+  margin: 0 0 10px;
+  font-family: "Palatino Linotype", "Songti SC", Georgia, serif;
+  font-weight: 500;
+}
+
+.modal p,
+.modal li {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.modal textarea {
+  width: 100%;
+  min-height: 110px;
+  margin: 10px 0 14px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  resize: vertical;
+  user-select: text;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.greeting {
+  position: absolute;
+  left: 50%;
+  top: 18%;
+  transform: translateX(-50%);
+  max-width: min(720px, 86vw);
+  text-align: center;
+  font-family: "Palatino Linotype", "Songti SC", Georgia, serif;
+  font-size: clamp(22px, 3vw, 36px);
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+.toast {
+  position: absolute;
+  left: 50%;
+  top: 78px;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--glass-strong);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.cam-preview {
+  position: absolute;
+  right: 22px;
+  top: 78px;
+  width: 132px;
+  height: 99px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  transform: scaleX(-1);
+  background: #000;
+}
+
+.hidden-input {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .side {
+    top: 70px;
+    width: calc(100vw - 28px);
+    left: 14px;
+  }
+
+  .title {
+    font-size: 34px;
+  }
+
+  .hint {
+    display: none;
+  }
+
+  .bottom-left,
+  .bottom-right {
+    bottom: 14px;
+  }
+
+  .topbar {
+    left: 12px;
+    right: 12px;
+  }
+}
