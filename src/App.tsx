@@ -103,7 +103,7 @@ export default function App() {
 
   const statusText = useMemo(() => {
     if (morph === 'scatter') return '星河爆散'
-    if (morph === 'heart') return '光心凝聚'
+    if (morph === 'heart') return '心意绽放'
     if (morph === 'photo') return '流光相册'
     return '形态聚合'
   }, [morph])
@@ -312,7 +312,10 @@ export default function App() {
                 <button
                   key={item.id}
                   className={`pill ${morph === item.id ? 'on' : ''}`}
-                  onClick={() => setMorph(item.id)}
+                  onClick={() => {
+                    engineRef.current?.setMorph(item.id)
+                    setMorph(item.id)
+                  }}
                   data-testid={`morph-${item.id}`}
                 >
                   {item.label}

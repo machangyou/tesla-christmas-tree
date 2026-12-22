@@ -33,25 +33,48 @@ export function scatterPoint(rand: () => number) {
 
 export function heartPoint(rand: () => number) {
   const t = rand() * Math.PI * 2
-  const s = 0.26 + rand() * 0.2
-  const x = 16 * Math.sin(t) ** 3
-  const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)
-  const z = (rand() - 0.5) * 10
-  const fill = 0.78 + rand() * 0.22
+  const hx = 16 * Math.sin(t) ** 3
+  const hy = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)
+  const shell = rand() > 0.3
+  const fill = shell ? 0.9 + rand() * 0.1 : Math.pow(rand(), 0.62) * 0.88
+  const scale = 0.275
+  const depth = (rand() - 0.5) * (shell ? 1.35 : 2.15)
   return {
-    x: x * s * fill * 1.15,
-    y: y * s * fill * 1.15 + 0.35,
-    z: z * s * fill * 0.28,
+    x: hx * scale * fill,
+    y: hy * scale * fill + 0.15,
+    z: depth * (0.55 + fill * 0.45),
   }
 }
 
-export function photoRingPoint(rand: () => number, index: number, total: number) {
-  const angle = (index / total) * Math.PI * 2 + rand() * 0.2
-  const radius = 4.6 + rand() * 1.8
+export function photoNebulaPoint(rand: () => number, index: number) {
+  const arm = index % 3
+  const radius = 1.4 + rand() * 7.2
+  const angle = arm * 2.15 + radius * 0.48 + (rand() - 0.5) * 0.9
   return {
     x: Math.cos(angle) * radius,
-    y: (rand() - 0.5) * 2.4,
-    z: Math.sin(angle) * radius,
+    y: (rand() - 0.5) * 3.4 + Math.sin(angle * 1.6) * 0.55,
+    z: Math.sin(angle) * radius * 0.42 - 1.6,
+  }
+}
+
+export function driftPoint(rand: () => number) {
+  const angle = rand() * Math.PI * 2
+  const radius = 6.8 + rand() * 4.0
+  const front = rand() > 0.42
+  return {
+    x: Math.cos(angle) * radius,
+    y: (rand() - 0.5) * 8.2,
+    z: Math.sin(angle) * radius * 0.72 + (front ? 1.6 : -2.2),
+  }
+}
+
+export function photoPerimeterPoint(rand: () => number) {
+  const angle = rand() * Math.PI * 2
+  const radius = 7.2 + rand() * 3.6
+  return {
+    x: Math.cos(angle) * radius,
+    y: (rand() - 0.5) * 5.6,
+    z: -2.8 - rand() * 2.8,
   }
 }
 
